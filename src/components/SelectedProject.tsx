@@ -4,7 +4,7 @@ import Tasks from './Tasks';
 interface SelectedProjectProps {
   project: Project;
   onDelete: (id: string) => void;
-  onDeleteTask: () => void;
+  onDeleteTask: (taskId: string) => void;
   onAddTask: (text: string) => void;
 }
 

@@ -73,7 +73,28 @@ function App() {
     });
   }
 
-  function handleDeleteTask() {}
+  function handleDeleteTask(taskId: string) {
+    setProjectsState((prevState) => {
+      if (prevState.state.mode !== 'selected') {
+        return prevState;
+      }
+      const currentProjectId = prevState.state.projectId;
+
+      const updatedProjects = prevState.projects.map((project) => {
+        if (project.id === currentProjectId) {
+          return {
+            ...project,
+            tasks: project.tasks.filter((task) => task.id !== taskId),
+          };
+        }
+        return project;
+      });
+      return {
+        ...prevState,
+        projects: updatedProjects,
+      };
+    });
+  }
 
   //! PROJECTS HANDLERS
   function handleAddStartProject() {

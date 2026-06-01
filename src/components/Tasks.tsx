@@ -3,7 +3,7 @@ import type { Task } from '../App';
 
 interface TasksProps {
   onAddTask: (text: string) => void;
-  onDeleteTask: () => void;
+  onDeleteTask: (taskId: string) => void;
   tasks: Task[];
 }
 
@@ -22,7 +22,10 @@ export default function Tasks({ onAddTask, onDeleteTask, tasks }: TasksProps) {
           {tasks.map((task) => (
             <li key={task.id} className="my-4 flex justify-between">
               <span>{task.text}</span>
-              <button className="cursor-pointer text-stone-700 hover:text-red-500">
+              <button
+                onClick={() => onDeleteTask(task.id)}
+                className="cursor-pointer text-stone-700 hover:text-red-500"
+              >
                 Clear
               </button>
             </li>
