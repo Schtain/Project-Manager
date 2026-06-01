@@ -26,7 +26,7 @@ export default function ProjectsSidebar({
           let cssClasses =
             'my-1 w-full rounded-sm px-2 py-1 text-left  hover:bg-stone-800 hover:text-stone-200 ';
           if (project.id === selectedProjectId) {
-            cssClasses += 'bg-stnone-800 text-stone-200';
+            cssClasses += 'bg-stone-800 text-stone-200';
           } else {
             cssClasses += 'text-stone-400';
           }
