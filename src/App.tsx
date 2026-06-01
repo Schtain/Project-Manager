@@ -2,7 +2,7 @@ import './App.css';
 import NewProject from './components/NewProject';
 import NoProjectSelected from './components/NoProjectSelected';
 import ProjectsSidebar from './components/ProjectsSidebar';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SelectedProject from './components/SelectedProject';
 
 type AppState =
@@ -36,13 +36,43 @@ type ProjectState = {
 };
 
 function App() {
-  const [projectsState, setProjectsState] = useState<ProjectState>({
-    state: { mode: 'idle' },
-    projects: [],
+  // const [projectsState, setProjectsState] = useState<ProjectState>({
+  //   state: { mode: 'idle' },
+  //   projects: [],
+  // });
+
+  const [projectsState, setProjectsState] = useState<ProjectState>(() => {
+    const savedData = localStorage.getItem('project_manager_data');
+
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+
+      return {
+        projects: parsed.projects || [],
+        state: { mode: 'idle' },
+      };
+    }
+
+    return {
+      state: { mode: 'idle' },
+      projects: [],
+    };
   });
+
+  useEffect(() => {
+    localStorage.setItem(
+      'project_manager_data',
+      JSON.stringify({
+        projects: projectsState.projects,
+      }),
+    );
+  }, [projectsState.projects]);
 
   //! TASKS HANDLER
   function handleAddTask(text: string) {
+    if (text.trim() === '') {
+      return;
+    }
     setProjectsState((prev) => {
       if (prev.state.mode !== 'selected') {
         return prev;
@@ -59,7 +89,7 @@ function App() {
         if (project.id === currentProjectId) {
           return {
             ...project,
-            tasks: [newTask, ...(project.tasks || [])],
+            tasks: [...(project.tasks || []), newTask],
           };
         }
 
@@ -140,9 +170,6 @@ function App() {
     setProjectsState((prev) => ({
       ...prev,
       projects: prev.projects.filter((project) => project.id !== id),
-    }));
-    setProjectsState((prev) => ({
-      ...prev,
       state: { mode: 'idle' },
     }));
   }
